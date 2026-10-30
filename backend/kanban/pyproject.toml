@@ -18,24 +18,7 @@ dependencies = [
     "uvicorn>=0.54.0",
 ]
 
-[[tool.uv.index]]
-name = "tsinghua"
-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
-default = true
 
-[build-system]
-requires = ["uv_build>=0.13.1,<0.14.0"]
-build-backend = "uv_build"
-
-[dependency-groups]
-dev = [
-    "ruff>=0.17.2",
-]
-
-[tool.uv]
-# 本项目只作为源码部署，不需要被安装成一个 Python 包。
-# 不关掉的话，Vercel 构建阶段会尝试打包/安装根项目而失败。
-package = false
 
 [tool.vercel]
 # Vercel 部署入口，等价于本地 `uvicorn app.main:app`

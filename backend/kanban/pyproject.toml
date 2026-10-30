@@ -33,3 +33,8 @@ build-backend = "uv_build"
 dev = [
     "ruff>=0.17.2",
 ]
+
+[tool.vercel]
+# Vercel 部署入口，等价于本地 `uvicorn app.main:app`
+# 显式指定可避免 Vercel 误把 app/ 目录里的其他文件当成入口
+entrypoint = "app.main:app"

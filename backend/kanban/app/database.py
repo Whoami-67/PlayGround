@@ -1,4 +1,3 @@
-# 数据库引擎和会话管理（第 4 章）
 import os
 
 from sqlmodel import Session, SQLModel, create_engine
@@ -35,11 +34,9 @@ engine = create_engine(
 
 
 def create_db_and_tables():
-    """启动时自动建表（第 4 章）"""
     SQLModel.metadata.create_all(engine)
 
 
 def get_session():
-    """FastAPI 依赖注入：获取数据库会话（第 7 章引入）"""
     with Session(engine) as session:
         yield session

@@ -1,4 +1,4 @@
-# 认证路由 —— 注册 / 登录 / 查看当前用户（第 7-8 章）
+# 认证路由 —— 注册 / 登录 / 查看当前用户
 from fastapi import APIRouter, HTTPException
 from sqlmodel import select
 from ..models import User
@@ -10,7 +10,7 @@ router = APIRouter(prefix="/api/auth", tags=["auth"])
 
 @router.post("/register", response_model=UserOut)
 def register(data: UserRegister, session: SessionDep):
-    """注册账号（第 7 章）：检查重复 → bcrypt 哈希 → 存储"""
+    """注册账号：检查重复 → bcrypt 哈希 → 存储"""
     existing = session.exec(
         select(User).where(
             (User.username == data.username) | (User.email == data.email)
@@ -32,7 +32,7 @@ def register(data: UserRegister, session: SessionDep):
 
 @router.post("/login", response_model=Token)
 def login(data: UserLogin, session: SessionDep):
-    """登录（第 8 章）：验证密码 → 签发 JWT"""
+    """登录：验证密码 → 签发 JWT"""
     user = session.exec(select(User).where(User.username == data.username)).first()
     if not user or not verify_password(data.password, user.hashed_password):
         raise HTTPException(status_code=401, detail="Invalid username or password")
@@ -43,5 +43,5 @@ def login(data: UserLogin, session: SessionDep):
 
 @router.get("/me", response_model=UserOut)
 def me(current_user: CurrentUserDep):
-    """查看当前登录用户（第 8 章）"""
+    """查看当前登录用户"""
     return current_user

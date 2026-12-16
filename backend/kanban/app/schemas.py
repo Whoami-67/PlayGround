@@ -1,10 +1,10 @@
-# Pydantic Schema —— API 请求/响应数据格式（第 6 章）
+# Pydantic Schema —— API 请求/响应数据格式
 from datetime import datetime
 from typing import Optional, List
 from pydantic import BaseModel
 
 
-# ── 认证相关（第 7-8 章）──
+# ── 认证相关──
 class UserRegister(BaseModel):
     username: str
     email: str
@@ -22,14 +22,14 @@ class Token(BaseModel):
 
 
 class UserOut(BaseModel):
-    """返回给客户端的用户信息——不含密码（第 7 章）"""
+    """返回给客户端的用户信息——不含密码"""
     id: int
     username: str
     email: str
     created_at: datetime
 
 
-# ── 看板 CRUD（第 9 章）──
+# ── 看板 CRUD──
 class BoardCreate(BaseModel):
     title: str
 
@@ -45,7 +45,7 @@ class BoardOut(BaseModel):
     created_at: datetime
 
 
-# ── 列 CRUD（第 10 章）──
+# ── 列 CRUD──
 class ColumnCreate(BaseModel):
     title: str
     position: int = 0
@@ -59,7 +59,7 @@ class ColumnReorder(BaseModel):
     position: int
 
 
-# ── 卡片 CRUD（第 10 章）──
+# ── 卡片 CRUD──
 class CardCreate(BaseModel):
     title: str
     description: Optional[str] = None
@@ -76,7 +76,7 @@ class CardMove(BaseModel):
     position: int
 
 
-# ── 嵌套响应（第 9 章）──
+# ── 嵌套响应──
 class CardOut(BaseModel):
     id: int
     title: str
@@ -96,7 +96,7 @@ class ColumnOut(BaseModel):
 
 
 class BoardDetail(BaseModel):
-    """看板详情——嵌套包含列和卡片（第 9 章）"""
+    """看板详情——嵌套包含列和卡片"""
     id: int
     title: str
     user_id: int

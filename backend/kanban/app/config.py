@@ -1,4 +1,4 @@
-# 应用配置（第 3 章）—— 全部从环境变量读取，本地开发可从 backend/.env 加载
+# 应用配置—— 全部从环境变量读取，本地开发可从 backend/.env 加载
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -21,13 +21,13 @@ class Settings(BaseSettings):
 
     # 必填：不允许硬编码密钥，用 python -c "import secrets; print(secrets.token_urlsafe(48))" 生成
     secret_key: str = Field(min_length=32)
-    algorithm: str = "HS256"                                  # JWT 签名算法（第 8 章）
-    access_token_expire_minutes: int = 60 * 24 * 7            # token 有效期 7 天（第 8 章）
+    algorithm: str = "HS256"                                  # JWT 签名算法
+    access_token_expire_minutes: int = 60 * 24 * 7            # token 有效期 7 天
     # 必填：生产环境用 PostgreSQL（postgresql+psycopg://...），本地开发可继续用 SQLite
     database_url: str = Field(min_length=1)
     sql_echo: bool = False                                     # 是否打印 SQL 语句，生产保持 False
     # NoDecode：阻止 pydantic-settings 先按 JSON 解析，交给下面的校验器处理逗号分隔写法
-    cors_origins: Annotated[list[str], NoDecode] = [             # 允许跨域的前端地址（第 12 章）
+    cors_origins: Annotated[list[str], NoDecode] = [             # 允许跨域的前端地址
         "http://localhost:5173",
         "http://localhost:4173",
     ]

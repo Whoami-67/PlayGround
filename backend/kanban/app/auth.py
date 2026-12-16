@@ -1,4 +1,4 @@
-# 认证模块 —— 密码哈希 + JWT 签发验证（第 7-8 章）
+# 认证模块 —— 密码哈希 + JWT 签发验证
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
@@ -17,17 +17,17 @@ oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
 
 
 def hash_password(password: str) -> str:
-    """bcrypt 哈希密码（第 7 章）"""
+    """bcrypt 哈希密码"""
     return pwd_context.hash(password)
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """验证密码与哈希是否匹配（第 8 章）"""
+    """验证密码与哈希是否匹配"""
     return pwd_context.verify(plain_password, hashed_password)
 
 
 def create_access_token(data: dict) -> str:
-    """签发 JWT token（第 8 章）"""
+    """签发 JWT token"""
     to_encode = data.copy()
     expire = datetime.now(timezone.utc) + timedelta(
         minutes=settings.access_token_expire_minutes
@@ -40,7 +40,7 @@ def get_current_user(
     token: str = Depends(oauth2_scheme),
     session: Session = Depends(get_session),
 ) -> User:
-    """从 JWT token 解析当前用户（第 8 章）"""
+    """从 JWT token 解析当前用户"""
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Could not validate credentials",
@@ -64,6 +64,6 @@ def get_current_user(
     return user
 
 
-# 依赖注入简写（第 8 章）
+# 依赖注入简写
 CurrentUserDep = Annotated[User, Depends(get_current_user)]
 SessionDep = Annotated[Session, Depends(get_session)]

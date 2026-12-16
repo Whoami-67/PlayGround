@@ -1,4 +1,4 @@
-# 数据模型 —— 数据库表结构（第 4-5 章）
+# 数据模型 —— 数据库表结构
 from datetime import datetime, timezone
 from typing import Optional, List
 from sqlmodel import SQLModel, Field, Relationship
@@ -10,7 +10,6 @@ def utcnow() -> datetime:
 
 
 class User(SQLModel, table=True):
-    """用户表（第 4 章）"""
     id: Optional[int] = Field(default=None, primary_key=True)
     username: str = Field(unique=True, index=True)
     email: str = Field(unique=True, index=True)
@@ -21,7 +20,6 @@ class User(SQLModel, table=True):
 
 
 class Board(SQLModel, table=True):
-    """看板表（第 5 章）"""
     id: Optional[int] = Field(default=None, primary_key=True)
     title: str
     user_id: int = Field(foreign_key="user.id")
@@ -32,7 +30,6 @@ class Board(SQLModel, table=True):
 
 
 class Column(SQLModel, table=True):
-    """列表（第 5 章）"""
     id: Optional[int] = Field(default=None, primary_key=True)
     title: str
     board_id: int = Field(foreign_key="board.id")
@@ -43,7 +40,6 @@ class Column(SQLModel, table=True):
 
 
 class Card(SQLModel, table=True):
-    """卡片（第 5 章）"""
     id: Optional[int] = Field(default=None, primary_key=True)
     title: str
     description: Optional[str] = Field(default=None)
